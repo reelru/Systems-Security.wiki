@@ -1,14 +1,53 @@
 # Redundant Systems
 ***
 ## IP Addresses 
-| Name   	| eth0        	| eth1        	|
-|--------	|-------------	|-------------	|
-| vyos01 	| 10.0.17.107 	| 10.0.5.2/24 	|
-| vyos02 	| 10.0.17.57  	| 10.0.5.3/24 	|
-| x-lan  	| 10.0.5.6    	|             	|
-| x-wan  	| 10.0.17.207 	|             	|
-| web01  	| 10.0.5.100  	|             	|
-| VIP    	| 10.0.17.77  	|             	|
-| ad01   	| 10.0.5.5    	|             	|
-| wsk01  	| DHCP        	|             	|
-| fs01   	| 10.0.5.7    	|             	|
+
+| Name   	| eth0        	| eth1        	| vrrp        	|
+|--------	|-------------	|-------------	|-------------	|
+| vyos01 	| 10.0.17.107 	| 10.0.5.2/24 	| 10.0.5.1      |
+| vyos02 	| 10.0.17.57  	| 10.0.5.3/24 	| 10.0.17.77    |
+| x-lan  	| 10.0.5.6    	|             	|             	|
+| x-wan  	| 10.0.17.207 	|             	|             	|
+| web01  	| 10.0.5.100  	|             	|             	|
+| VIP    	| 10.0.17.77  	|             	|             	|
+| ad01   	| 10.0.5.5    	|             	|             	|
+| wsk01  	| DHCP        	|             	|             	|
+| fs01   	| 10.0.5.7    	|             	|             	|
+## Names
+
+## Command History / Configuration
+### vyos01 / vyos02
+
+```
+set system host-name vyos0x-ella
+set system login user ella
+set system login user ella authentication plaintext-password [password]
+set system login user ella level admin
+set interfaces ethernet eth0 address 10.0.17.X7/24
+set interfaces ethernet eth1 address 10.0.5.X/24
+set high-availability vrrp group wansync-group7 vrid 157
+set high-availability vrrp group wansync-group7 interface eth0
+set high-availability vrrp group wansync-group7 virtual-address 10.0.17.77/24
+```
+https://ecl.ntt.com/files/firewall/5.2/vyatta-network-os-5.2r1-high-availability-2.pdf
+check page 19
+### web01
+
+```
+hostname web01-ella
+adduser ella
+passwd ella
+usermod -aG wheel ella
+sed -i 's/dhcp/static/g' /etc/sysconfig/network-scripts/ifcfg-ens192
+sed -i 's/BOOT=no/BOOT=yes/g' /etc/sysconfig/network-scripts/ifcfg-ens192
+echo "IPADDR=10.0.5.100" >> /etc/sysconfig/network-scripts/ifcfg-ens192
+echo "NETMASK=255.255.255.0" >> /etc/sysconfig/network-scripts/ifcfg-ens192
+echo "GATEWAY=10.0.5.1" >> /etc/sysconfig/network-scripts/ifcfg-ens192
+echo "DNS1=10.0.5.1" >> /etc/sysconfig/network-scripts/ifcfg-ens192
+echo "nameserver 10.0.5.1" >> /etc/resolv.conf
+systemctl restart network
+```
+
+
+
+
