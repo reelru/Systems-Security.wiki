@@ -6,7 +6,50 @@
 | vyos02 	| 10.0.17.57  	| 10.0.5.3/24 	| 10.0.17.77    |
 | x-lan  	| 10.0.5.6    	|             	|             	|
 | x-wan  	| 10.0.17.207 	|             	|             	|
-| web01  	| 10.0.5.100  	|             	|             	|
-| web02  	| 10.0.5.100  	|             	|             	|
+| web01  	| **10.0.5.101**  	|             	| 10.0.5.100    |
+| **web02**  	| **10.0.5.102**  	|             	| 10.0.5.100    |
 | ad01   	| 10.0.5.5    	|             	|             	|
 | wsk01  	| DHCP        	|             	|             	|
+
+## Bringing up web02
+
+```
+hostname web01-ella
+adduser ella
+passwd ella
+usermod -aG wheel ella
+sed -i 's/dhcp/static/g' /etc/sysconfig/network-scripts/ifcfg-ens192
+sed -i 's/BOOT=no/BOOT=yes/g' /etc/sysconfig/network-scripts/ifcfg-ens192
+echo "IPADDR=10.0.5.102" >> /etc/sysconfig/network-scripts/ifcfg-ens192
+echo "NETMASK=255.255.255.0" >> /etc/sysconfig/network-scripts/ifcfg-ens192
+echo "GATEWAY=10.0.5.1" >> /etc/sysconfig/network-scripts/ifcfg-ens192
+echo "DNS1=10.0.5.1" >> /etc/sysconfig/network-scripts/ifcfg-ens192
+echo "nameserver 10.0.5.1" >> /etc/resolv.conf
+systemctl restart network
+yum install -y httpd
+echo "hi devin" > /var/www/html/index.html
+firewall-cmd --add-port=80/tcp --permanent
+firewall-cmd --reload
+systemctl restart httpd
+sed -i 's/#PermitRootLogin yes/PermitRootLogin no/g' /etc/ssh/sshd_config
+firewall-cmd --add-port=22/tcp --permanent
+firewall-cmd --reload
+ssh-keygen
+yum install -y git
+cd /home/ella
+git clone https://github.com/reelru/Systems-Security
+mkdir .ssh
+cp Systems-Security/id_rsa.pub .ssh/authorized_keys
+chmod 755 .ssh -R
+yum install -y https://dl.fedoraproject.org/pub/epel/epel-release-latest-7.noarch.rpm
+yum install -y google-authenticator
+su ella
+google-authenticator (y, y, n, y)
+echo "auth required pam_google_authenticator.so" >> /etc/pam.d/sshd
+sed -i 's/ChallengeResponseAuthentication no/ChallengeResponseAuthentication yes/g' /etc/ssh/sshd_config
+systemctl restart sshd
+sed -i 's/auth       sub/#auth sub/g' 
+systemctl restart sshd
+```
+[check this](https://www.linuxquestions.org/questions/linux-server-73/two-rhel-servers-sharing-one-virtual-ip-how-to-4175497760/)
+## Setting up IP Sharing
