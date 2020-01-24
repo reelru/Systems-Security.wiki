@@ -1,5 +1,4 @@
 # Redundant Systems
-***
 ## IP Addresses 
 
 | Name   	| eth0        	| eth1        	| vrrp        	|
@@ -17,20 +16,36 @@
 
 ## Command History / Configuration
 ### vyos01 / vyos02
-
+**Basics**
 ```
 set system host-name vyos0x-ella
 set system login user ella
 set system login user ella authentication plaintext-password [password]
 set system login user ella level admin
+edit service dhcp-server shared-network-name "LAN" subnet 10.0.5.0/24
+set failover local-address 10.0.5.x
+set failover name 440
+set failover peer-address 10.0.5.y
+set failover status <secondary|primary>
+set dns-server 8.8.8.8
+set default-router 10.0.5.1
+set start 10.0.5.150 stop 10.0.5.200
+set lease 86400
+```
+**Networking**
+```
 set interfaces ethernet eth0 address 10.0.17.X7/24
 set interfaces ethernet eth1 address 10.0.5.X/24
+set interfaces ethernet eth0 vif 1 address 10.0.17.77/24
+set interfaces ethernet eth1 vif 1 address 10.0.5.1/24
 set high-availability vrrp group wansync-group7 vrid 157
 set high-availability vrrp group wansync-group7 interface eth0
 set high-availability vrrp group wansync-group7 virtual-address 10.0.17.77/24
 ```
-https://ecl.ntt.com/files/firewall/5.2/vyatta-network-os-5.2r1-high-availability-2.pdf
-check page 19
+**SSH**
+```
+
+```
 ### web01
 
 ```
