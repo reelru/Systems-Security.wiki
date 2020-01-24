@@ -36,11 +36,18 @@ set lease 86400
 ```
 set interfaces ethernet eth0 address 10.0.17.X7/24
 set interfaces ethernet eth1 address 10.0.5.X/24
-set interfaces ethernet eth0 vif 1 address 10.0.17.77/24
-set interfaces ethernet eth1 vif 1 address 10.0.5.1/24
-set high-availability vrrp group wansync-group7 vrid 157
-set high-availability vrrp group wansync-group7 interface eth0
-set high-availability vrrp group wansync-group7 virtual-address 10.0.17.77/24
+edit interfaces ethernet eth0 vrrp vrrp-group 157
+set virtual-address 10.0.17.77
+[set preempt true]
+set priority 1XX
+set sync-group wansync-group7
+exit
+edit interfaces ethernet eth1 vrrp vrrp-group 157
+set virtual-address 10.0.5.1
+[set preempt true]
+set priority 1XX
+set sync-group lansync-group7
+exit
 ```
 **SSH**
 ```
