@@ -51,10 +51,12 @@ exit
 ```
 **SSH**
 ```
-
+set service ssh port 22
+set service ssh listen-address 10.0.5.X
+set service ssh listen-address 10.0.17.X7
 ```
 ### web01
-
+**Basics and Networking**
 ```
 hostname web01-ella
 adduser ella
@@ -69,7 +71,31 @@ echo "DNS1=10.0.5.1" >> /etc/sysconfig/network-scripts/ifcfg-ens192
 echo "nameserver 10.0.5.1" >> /etc/resolv.conf
 systemctl restart network
 ```
-
-
+**SSH**
+```
+sed -i 's/#PermitRootLogin yes/PermitRootLogin no/g' /etc/ssh/sshd_config
+firewall-cmd --add-port=22/tcp --permanent
+firewall-cmd --reload
+ssh-keygen
+yum install -y git
+cd /home/ella
+git clone https://github.com/reelru/Systems-Security
+cp .ssh/id_rsa.pub Systems-Security/id_rsa.pub
+cd Systems-Security
+git add .
+git commit -m "Uploaded Public SSH Key"
+git push origin master
+```
+**MFA**
+```
+yum install -y https://dl.fedoraproject.org/pub/epel/epel-release-latest-7.noarch.rpm
+yum install -y google-authenticator
+google-authenticator (y, y, n, y)
+echo "auth required pam_google_authenticator.so" >> /etc/pam.d/sshd
+sed -i 's/ChallengeResponseAuthentication no/ChallengeResponseAuthentication yes/g' /etc/ssh/sshd_config
+systemctl restart sshd
+sed -i 's/auth       sub/#auth sub/g' 
+systemctl restart sshd
+```
 
 
