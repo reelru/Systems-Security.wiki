@@ -1,5 +1,5 @@
 # Redundant Systems
-## IP Addresses 
+## Network Table
 
 | Name   	| eth0        	| eth1        	| vrrp        	|
 |--------	|-------------	|-------------	|-------------	|
@@ -8,10 +8,8 @@
 | x-lan  	| 10.0.5.6    	|             	|             	|
 | x-wan  	| 10.0.17.207 	|             	|             	|
 | web01  	| 10.0.5.100  	|             	|             	|
-| VIP    	| 10.0.17.77  	|             	|             	|
-| ad01   	| 10.0.5.5    	|             	|             	|
 | wsk01  	| DHCP        	|             	|             	|
-| fs01   	| 10.0.5.7    	|             	|             	|
+
 ## Names
 
 ## Command History / Configuration
