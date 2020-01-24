@@ -29,6 +29,9 @@ set dns-server 8.8.8.8
 set default-router 10.0.5.1
 set start 10.0.5.150 stop 10.0.5.200
 set lease 86400
+exit 
+set service dns forwarding listen-on eth1
+set
 ```
 **Networking**
 ```
@@ -68,6 +71,11 @@ echo "GATEWAY=10.0.5.1" >> /etc/sysconfig/network-scripts/ifcfg-ens192
 echo "DNS1=10.0.5.1" >> /etc/sysconfig/network-scripts/ifcfg-ens192
 echo "nameserver 10.0.5.1" >> /etc/resolv.conf
 systemctl restart network
+yum install -y httpd
+echo "hi devin" > /var/www/html/index.html
+firewall-cmd --add-port=80/tcp --permanent
+firewall-cmd --reload
+systemctl restart httpd
 ```
 **SSH**
 ```
