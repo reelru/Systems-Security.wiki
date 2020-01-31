@@ -82,6 +82,7 @@ pcs resource create VirtualIP IPaddr2 ip=10.0.5.100 cidr_netmask=24 --group webs
 ### On both again:
 ```
 pcs property set stonith-enabled=false
+systemctl restart pcsd
 ```
 
 ## Finally, on both Vyos machines:
