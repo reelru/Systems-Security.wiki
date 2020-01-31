@@ -6,15 +6,14 @@
 | vyos02 	| 10.0.17.57  	| 10.0.5.3/24 	| 10.0.17.77    |
 | x-lan  	| 10.0.5.6    	|             	|             	|
 | x-wan  	| 10.0.17.207 	|             	|             	|
-| web01  	| **10.0.5.101**  	|             	| 10.0.5.100    |
-| **web02**  	| **10.0.5.102**  	|             	| 10.0.5.100    |
+| web01  	| **10.0.5.101**|             	| 10.0.5.100    |
+| **web02**  	| **10.0.5.102**|             	| 10.0.5.100    |
 | ad01   	| 10.0.5.5    	|             	|             	|
 | wsk01  	| DHCP        	|             	|             	|
 
 ## Bringing up web02
-
 ```
-hostname web01-ella
+hostname web02-ella
 adduser ella
 passwd ella
 usermod -aG wheel ella
@@ -27,6 +26,8 @@ echo "DNS1=10.0.5.1" >> /etc/sysconfig/network-scripts/ifcfg-ens192
 echo "nameserver 10.0.5.1" >> /etc/resolv.conf
 systemctl restart network
 yum install -y httpd
+systemctl enable httpd
+systemctl start httpd
 echo "hi devin" > /var/www/html/index.html
 firewall-cmd --add-port=80/tcp --permanent
 firewall-cmd --reload
@@ -51,5 +52,31 @@ systemctl restart sshd
 sed -i 's/auth       sub/#auth sub/g' 
 systemctl restart sshd
 ```
-[check this](https://www.linuxquestions.org/questions/linux-server-73/two-rhel-servers-sharing-one-virtual-ip-how-to-4175497760/)
-## Setting up IP Sharing
+
+## Setting up IP Sharing (PCS Cluster)
+
+### On both web01 and web02:
+```
+yum install pcs pacemaker fence-agents-all -y
+firewall-cmd --add-service=high-availability --permanent
+firewall-cmd --list-all
+passwd hacluster
+systemctl enable pcsd
+systemctl start pcsd
+```
+## Do this after following the steps above for **both** machines.
+```
+pcs cluster auth 10.0.5.101 10.0.5.102
+```
+
+### On just web01:
+```
+pcs cluster setup --start --force --name webserver 10.0.5.101 10.0.5.102
+pcs cluster enable --all
+pcs resource create VirtualIP IPaddr2 ip=10.0.5.100 cidr_netmask=24 --group webserverR
+```
+
+## On both again
+```
+pcs property set stonith-enabled=false
+```
