@@ -64,7 +64,7 @@ passwd hacluster
 systemctl enable pcsd
 systemctl start pcsd
 ```
-## Do this after following the steps above for **both** machines.
+### Do this after following the steps above for **both** machines.
 ```
 pcs cluster auth 10.0.5.101 10.0.5.102
 ```
@@ -76,7 +76,7 @@ pcs cluster enable --all
 pcs resource create VirtualIP IPaddr2 ip=10.0.5.100 cidr_netmask=24 --group webserverR
 ```
 
-## On both again
+### On both again
 ```
 pcs property set stonith-enabled=false
 ```
