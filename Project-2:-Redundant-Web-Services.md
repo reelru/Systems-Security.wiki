@@ -1,13 +1,16 @@
 # Redundant Web Services
+
+*I did not use the ha load-balancers for this configuration.*
+
 ## Network Table
-| Name   	| eth0        	| eth1        	| vrrp        	|
+| Name   	| eth0        	| eth1        	| vip        	|
 |--------	|-------------	|-------------	|-------------	|
-| vyos01 	| 10.0.17.107 	| 10.0.5.2/24 	| 10.0.5.1      |
-| vyos02 	| 10.0.17.57  	| 10.0.5.3/24 	| 10.0.17.77    |
+| vyos01 	| 10.0.17.107 	| 10.0.5.2/24 	| 10.0.5.1, 10.0.17.77    |
+| vyos02 	| 10.0.17.57  	| 10.0.5.3/24 	| 10.0.5.1, 10.0.17.77    |
 | x-lan  	| 10.0.5.6    	|             	|             	|
 | x-wan  	| 10.0.17.207 	|             	|             	|
-| web01  	| **10.0.5.101**|             	| 10.0.5.100    |
-| **web02**  	| **10.0.5.102**|             	| 10.0.5.100    |
+| web01  	| **10.0.5.101**|             	| **10.0.5.100**    |
+| **web02**  	| **10.0.5.102**|             	| **10.0.5.100**    |
 | ad01   	| 10.0.5.5    	|             	|             	|
 | wsk01  	| DHCP        	|             	|             	|
 
@@ -64,7 +67,7 @@ passwd hacluster
 systemctl enable pcsd
 systemctl start pcsd
 ```
-### Do this after following the steps above for **both** machines.
+### Do this after following the steps above for **both** machines:
 ```
 pcs cluster auth 10.0.5.101 10.0.5.102
 ```
@@ -73,10 +76,18 @@ pcs cluster auth 10.0.5.101 10.0.5.102
 ```
 pcs cluster setup --start --force --name webserver 10.0.5.101 10.0.5.102
 pcs cluster enable --all
-pcs resource create VirtualIP IPaddr2 ip=10.0.5.100 cidr_netmask=24 --group webserverR
+pcs resource create VirtualIP IPaddr2 ip=10.0.5.100 cidr_netmask=24 --group webserverRG
 ```
 
-### On both again
+### On both again:
 ```
 pcs property set stonith-enabled=false
+```
+
+## Finally, on both Vyos machines:
+```
+set nat destination rule 10 destination port 80
+set nat destination rule 10 protocol tcp
+set nat destination rule 10 inbound-interface eth0
+set nat destination rule 10 translation address 10.0.5.100
 ```
