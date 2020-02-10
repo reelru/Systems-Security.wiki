@@ -1,3 +1,11 @@
+**References:**
+
+[Installing MariaDB](https://www.digitalocean.com/community/tutorials/how-to-install-mariadb-on-centos-7)
+
+[Database replication](https://www.vpsserver.com/community/tutorials/9/setup-a-master-to-master-replication-between-two-mariadb-servers/)
+
+[Setting up CephFS]()
+
 # Redundant Databases
 
 ## IP Addresses
@@ -11,6 +19,7 @@
 | web02  	| 10.0.5.102    |             	| 10.0.5.100    |
 | ad01   	| 10.0.5.5    	|             	|             	|
 | wsk01  	| DHCP        	|             	|             	|
+| ha01          | 10.0.5.11     | 10.0.5.12     | 10.0.5.10     |
 
 ## Web0X boxes configuration
 
@@ -85,4 +94,15 @@ Record the values of File and Position for later use.
 SLAVE STOP;
 CHANGE MASTER TO MASTER_HOST = '10.0.5.102', MASTER_USER = 'master', MASTER_PASSWORD = '123', MASTER_LOG_FILE = 'mariadb-bin.000002', MASTER_LOG_POS = 635;
 SLAVE START;
+```
+## Setting up a redundant backup serer
+
+### Configuring ha01 and ha02
+```
+sudo -i
+useradd ella
+passwd ella
+usermod -aG admin ella
+vim /etc/netplan/<file>
+netplan apply
 ```
