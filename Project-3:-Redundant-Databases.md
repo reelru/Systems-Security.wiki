@@ -100,5 +100,5 @@ SLAVE START;
 ### On web01
 ```
 mysql -u root -p media_wiki > mwdb.backup
-scp mwdb.backup name@10.0.5.102:/
+scp mwdb.backup name@10.0.5.102:/home/name
 ```
