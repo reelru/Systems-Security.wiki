@@ -95,14 +95,10 @@ SLAVE STOP;
 CHANGE MASTER TO MASTER_HOST = '10.0.5.102', MASTER_USER = 'master', MASTER_PASSWORD = '123', MASTER_LOG_FILE = 'mariadb-bin.000002', MASTER_LOG_POS = 635;
 SLAVE START;
 ```
-## Setting up a redundant backup serer
+## Making a backup
 
-### Configuring ha01 and ha02
+### On web01
 ```
-sudo -i
-useradd ella
-passwd ella
-usermod -aG admin ella
-vim /etc/netplan/<file>
-netplan apply
+mysql -u root -p media_wiki > mwdb.backup
+scp mwdb.backup name@10.0.5.102:/
 ```
