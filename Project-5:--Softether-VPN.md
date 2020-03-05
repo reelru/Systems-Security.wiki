@@ -1,6 +1,20 @@
 # Softether VPN
 
+## Final Network Diagram
+
 <img src="https://i.imgur.com/lwiRCmP.png" alt="Network Diagram" width="75%" height="75%">
+
+### Key
+
+**Black line:** Real connection
+
+**Blue line:** Visualization of a connection
+
+**Green line:** Network bridge
+
+**Double line:** VPN Connection
+
+**Single line:** Internet Connection
 
 ## Requirements:
 
