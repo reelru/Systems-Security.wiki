@@ -1,6 +1,6 @@
-# Softether VPN Server Setup
+# High level explanation
 
-## Final Network Diagram
+## Network Diagram
 
 <img src="https://i.imgur.com/lwiRCmP.png" alt="Network Diagram" width="75%" height="75%">
 
@@ -15,6 +15,13 @@
 **Double line:** VPN Connection
 
 **Single line:** Internet Connection
+
+## Process of a connection
+
+1. Client computer initiates connection to port 443 of the remote server.
+2. 
+
+# Softether VPN Server Setup
 
 ## Sources
 
