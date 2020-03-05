@@ -8,4 +8,4 @@
 
 [Project 4 - Federated Identity Project](https://github.com/reelru/Systems-Security/wiki/Project-4:-Federated-Identity-Project)
 
-[Project 5 - Softether VPN]((https://github.com/reelru/Systems-Security/wiki/)
+[Project 5 - Softether VPN](https://github.com/reelru/Systems-Security/wiki/)
