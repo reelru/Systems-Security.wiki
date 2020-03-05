@@ -1,6 +1,6 @@
 # Softether VPN
 
-<img src="https://i.imgur.com/lwiRCmP.png" alt="Network Diagram" width="750" height="500">
+<img src="https://i.imgur.com/lwiRCmP.png" alt="Network Diagram" width="75%" height="75%">
 
 ## Requirements:
 
