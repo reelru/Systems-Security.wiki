@@ -171,6 +171,14 @@ Replace the IP address in the photo with your own IP address, and yes, the passw
 
 To begin, [download the Softether client for Windows](https://www.softether-download.com/en.aspx?product=softether).
 
+First, create the setting. Add your IP address and select the virtual hub you created. Then enter the username and password you created when configuring the remote virtual hub.
+
+<img src="https://i.imgur.com/9o2iGVu.png" alt="Step 1">
+
+<img src="https://i.imgur.com/gpwiJWcpng" alt="Step 2">
+
+To connect your computer to the VPN, simply double-click the connection you just created. If you don't have a DHCP server running on the remote server, you can wait for it to time out and then assign yourself an IP address.
+
 
 
 
