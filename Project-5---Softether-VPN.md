@@ -1,1 +1,1 @@
-![Network Diagram](https://imgur.com/a/PnsxWBK)
+![Network Diagram](https://imgur.com/lwiRCmP)
