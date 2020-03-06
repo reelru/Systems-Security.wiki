@@ -201,11 +201,18 @@ The [vpncmd utility](https://www.softether-download.com/en.aspx?product=softethe
 wget https://github.com/SoftEtherVPN/SoftEtherVPN_Stable/releases/download/v4.32-9731-beta/softether-vpnclient-v4.32-9731-beta-2020.01.01-linux-x64-64bit.tar.gz
 tar xzvf softether-vpnclient-v4.32-9731-beta-2020.01.01-linux-x64-64bit.tar.gz
 rm softether-vpnclient-v4.32-9731-beta-2020.01.01-linux-x64-64bit.tar.gz
-cd vpnserver
+cd vpnclient
 make 
+./vpnclient start
 ./vpncmd
 ```
 
+select option 2, and press enter. *You must be root to run these commands.*
+```
+NicCreate vpn0
+AccountCreate NAME /SERVER:69.5.123.135:443 /HUB:242END /USERNAME:ella /NICNAME:vpn0
+AccountConnect NAME
+```
 
 
 
