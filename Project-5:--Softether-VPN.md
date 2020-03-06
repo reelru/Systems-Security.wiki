@@ -59,7 +59,7 @@ The local VPN server's virtual hub has a cascading connection to the remote VPN 
 
 These commands should be the same for both Fedora and CentOS7.
 
-```sh
+```
 yum install -y gcc binutils tar gzip chkconfig libc zlib openssl readline ncurses pthread
 yum upgrade
 firewall-cmd --add-port=443/tcp --permanent
@@ -79,7 +79,7 @@ chmod 700 vpncmd
 vim /etc/init.d/vpnserver
 ```
 Enter the following into the /etc/init.d/vpnserver file:
-```sh
+```bash
 #!/bin/sh
 # chkconfig: 2345 99 01
 # description: SoftEther VPN Server
@@ -106,7 +106,7 @@ case "$1" in
 esac
 exit 0
 ```
-```sh
+```
 mkdir /var/lock/subsys
 chmod 755 /etc/init.d/vpnserver
 /etc/init.d/vpnserver start
