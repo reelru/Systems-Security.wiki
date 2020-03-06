@@ -16,10 +16,17 @@
 
 **Single line:** Internet Connection
 
-## Process of a connection
+## The Issue
 
-1. Client computer initiates connection to port 443 of the remote server.
-2. 
+Champlain College does not provide a VPN solution for students to complete network on the college network. In order to access the virtual machines on the cyber.local network, a student has to go through a VM first. This solution would be acceptable if the VM wasn't temporary. It's understandable why it's temporary but it's not a good solution in the first place. 
+
+A student cannot set up their own VPN because that normally requires forwarding or opening a port on the public facing router, which only the highest system administrators can do. Additionally, Champlain's firewall prevents all incoming traffic that I could tell. Only responses are allowed back into the network.
+
+## The Solution
+
+In order to get around this issue, my solution puts a local VPN server inside the network, which then initiates a VPN connection with another remote VPN server located on my home network. Because the connection is initiated from inside Champlain's network, it's allowed through. Remote computers can connect to the remote server without needing to access any of the internal network directly.
+
+The local VPN server's virtual hub has a cascading connection to the remote VPN server's virtual hub, allowing them to act as if they were on the same local network. In addition, the local VPN server's hub is bridged with a network adapter connected to the LAN. This allows any remote computers to act like they're on the same local network without going through a slow web-client virtual machine.
 
 # Softether VPN Server Setup
 
