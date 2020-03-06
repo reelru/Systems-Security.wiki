@@ -193,6 +193,18 @@ First, create the setting. Add your IP address and select the virtual hub you cr
 
 To connect your computer to the VPN, simply double-click the connection you just created. If you don't have a DHCP server running on the remote server, you can wait for it to time out and then assign yourself an IP address.
 
+## Softether vpncmd for Linux
+
+The [vpncmd utility](https://www.softether-download.com/en.aspx?product=softether) can be downloaded at the same site as all the other downloads. Download it onto your chosen linux os, uncompress, and run the make command in the folder.
+
+```
+wget https://github.com/SoftEtherVPN/SoftEtherVPN_Stable/releases/download/v4.32-9731-beta/softether-vpnclient-v4.32-9731-beta-2020.01.01-linux-x64-64bit.tar.gz
+tar xzvf softether-vpnclient-v4.32-9731-beta-2020.01.01-linux-x64-64bit.tar.gz
+rm softether-vpnclient-v4.32-9731-beta-2020.01.01-linux-x64-64bit.tar.gz
+cd vpnserver
+make 
+./vpncmd
+```
 
 
 
