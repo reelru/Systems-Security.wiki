@@ -181,7 +181,7 @@ Replace the IP address in the photo with your own IP address, and yes, the passw
 
 # Connecting to the VPN
 
-## Softether client
+## Softether client for Windows
 
 To begin, [download the Softether client for Windows](https://www.softether-download.com/en.aspx?product=softether).
 
